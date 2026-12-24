@@ -18,7 +18,7 @@ const {
             console.log(e);
             errors.push(e)
         });
-        await p.goto('file://' + __dirname + '/index.html');
+        await p.goto(process.argv[2] || 'file://' + __dirname + '/index.html');
         p.setDefaultTimeout(4500);
 
         for (let i = 0; i < 11; i++) {
@@ -82,6 +82,10 @@ const {
                 height: 940
             })
         }
+        await p.click('#school');
+        assert.equal(await p.locator('.archive').count(), 9);
+        await p.click('#fun');
+        assert.equal(await p.locator('.card').count(), 8);
         assert(!errors.length)
     } finally {
         await browser.close()

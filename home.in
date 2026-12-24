@@ -2,11 +2,12 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#191c22;font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{margin:auto;width:min(1190px,92%)}header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px}header{height:82px;border-bottom:1px solid #caced0}header b{font-size:20px;letter-spacing:-1px}header i{display:inline-block;background:#212331;color:#e0ff74;padding:5px 10px;border-radius:12px;margin-right:8px}a{color:inherit;text-decoration:none}button{color:inherit;background:none;font:inherit;border:none;cursor:pointer}nav{justify-content:start;margin:26px 0 20px;gap:7px}nav button,#close{border:1px solid #c6c9ca;border-radius:40px;padding:9px 19px;font-weight:600;font-size:14px}nav .on,#close{background:#191c22;color:white}h1{font-size:clamp(60px,9vw,116px);letter-spacing:-.06em;line-height:.98;margin:40px 0 14px;font-weight:750}h1 span{color:#7155ed}p{margin:0;color:#50555b;font-size:18px}#cards{display:grid;grid-template-columns:repeat(3,1fr);gap:19px}.card{display:flex;flex-direction:column;text-align:left;padding:0;border-radius:21px;border:1px solid #d9dbd9;background:white;overflow:hidden;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 12px 18px #15222910}.poster{position:relative;width:100%;overflow:hidden;background:var(--c)}svg{display:block;width:100%;height:auto}.body{padding:17px 20px 21px;width:100%}.body b{font-size:24px;letter-spacing:-1px}.body p{margin-top:5px;font-size:15px}.tag,footer{font:12px ui-monospace,monospace;letter-spacing:.6px}.tag{position:absolute;top:14px;left:14px;background:#fff9;padding:6px 10px;border-radius:20px}footer{margin:35px 0;color:#585c62}dialog{background:#101116;border:none;width:100%;height:100%;padding:0;max-width:none;max-height:none}dialog div{background:#f7f6f0;padding:8px 4%}iframe{width:100%;border:0;height:calc(100% - 56px)}body:has(dialog[open]){overflow:hidden}
 @media(max-width:950px){#cards{grid-template-columns:1fr 1fr}}@media(max-width:580px){#cards{grid-template-columns:1fr}header{height:62px}h1{margin-top:24px}nav button{padding:9px 13px}.body b{font-size:22px}}
+nav{flex-wrap:wrap}.archive{padding:20px;gap:14px;align-items:stretch}.archive .row:first-child{background:var(--tint);border-radius:12px;padding:16px;font:600 14px monospace}.archive b{font-size:22px;letter-spacing:-.7px}.archive p{font-size:16px}.archive small{margin-top:auto;font-weight:600;color:#5544b9}@media(max-width:600px){nav{gap:5px}nav button{font-size:12px;padding:9px}footer{flex-wrap:wrap}}
 </style>
 <main><header><b><i>AA</i>Austin Angell</b><a href="https://github.com/aangell1">GitHub ↗</a></header>
 <h1>Angell Labs<span>.</span></h1><p id="sub">Race a build, challenge a neural net, or replay the markets.</p>
-<nav><button class="on" id="fun">Playground · 8</button><button id="eng">Engineering · 3</button></nav>
-<div id="cards"></div><footer>© Austin Angell <span>11 interactive projects</span></footer></main>
+<nav><button class="on" id="fun">Playground · 8</button><button id="eng">Engineering · 3</button><button id="school">School Projects · 9</button></nav>
+<div id="cards"></div><footer>© Austin Angell <span>11 demos · 9 archives</span></footer></main>
 <dialog><div class="row"><b id="title"></b><button id="close">← All projects</button></div><iframe title="Project workspace"></iframe></dialog>
 <script>
 const apps=APPLIST,files=FILES;
@@ -21,10 +22,33 @@ seq(10,i=>'<rect x="'+(65+i*29)+'" y="'+(157-i*11+Math.sin(i*2)*20)+'" width="22
 '<circle cx="204" cy="114" r="91" fill="#207999"/><g stroke="#8af8df" stroke-width="2" fill="none"><ellipse cx="204" cy="114" rx="48" ry="91"/><ellipse cx="204" cy="114" rx="91" ry="33"/></g><path d="M75 132L345 44L212 174L185 124L276 74L165 113Z" fill="#fff6d9" stroke="#152a47" stroke-width="3"/>',
 '<text x="97" y="165" font-size="160" font-weight="900" font-style="italic" fill="#2d2252">07</text>',
 ...Array.from({length:3},(_,j)=>seq(12,i=>'<rect x="'+(62+24*i)+'" y="'+(100+Math.sin(i*.65+j)*55)+'" width="17" height="124" rx="6" fill="#213445"/>'))];
+const slugs=["garage-wars", "clutch-factor", "reflex-arcade", "iron-iq", "sound-match", "time-machine", "escape-plan", "digit-lab", "policy-replay", "demand-backtest", "response-audit"];
+const archive=[
+ ['Data-Mining','Data Mining','Python','Clustering experiments, a health news dataset and a recommender system.'],
+ ['Perceptron','Perceptron','Python','A NumPy classifier with a step activation, adjustable learning rate and iterative weight updates.'],
+ ['PCA','Principal Component Analysis','Python','An implementation of dimensionality reduction using a covariance matrix and eigendecomposition.'],
+ ['Ecommerce-Linear-regression','Ecommerce Regression','Python','A linear regression experiment with the original ecommerce dataset.'],
+ ['Numerical-Computing','Numerical Computing','MATLAB','Root finding, BFGS optimization, finite differences and eigenvalue methods.'],
+ ['Data-Structures-and-Algorithms','Data Structures & Algorithms','C++','Large integers, abstract syntax trees and an assembler with supporting examples.'],
+ ['Java-Programming','Java Programming','Java','Anagrams, binary search, array exercises and a dice game.'],
+ ['Computer-Networks-I','Computer Networks I','Project archives','A chat application and networking project files, available as ZIP archives.'],
+ ['mlb-scraper','MLB Scraper','Python','An early baseball statistics project using Beautiful Soup, pandas and SQLite.']
+];
+function route(hash){if(location.protocol!=='file:')history.replaceState(null,'',location.pathname+location.search+hash)}
+function school(){
+ route('#school');$('#eng').className=$('#fun').className='';$('#school').className='on';
+ $('#sub').textContent='Coursework and early projects · Explore the original repositories on GitHub.';
+ $('#cards').innerHTML=archive.map(([slug,name,lang,desc],i)=>'<a target="_blank" rel="noopener" class="card archive" href="https://github.com/aangell1/'+slug+'" style="--tint:'+['#dfdcff','#c8efdc','#ffe1bb'][i%3]+'"><div class="row"><span>0'+(i+1)+'</span>'+lang+'</div><b>'+name+'</b><p>'+desc+'</p><small>View on GitHub ↗</small></a>').join('')
+}
+$('#school').onclick=school;
 function render(eng){
+ $('#school').className='';
  $('#eng').className=eng?'on':'';$('#fun').className=eng?'':'on';$('#sub').textContent=eng?'Explore policy changes, demand forecasts and API differences.':'Race a build, challenge a neural net, or replay the markets.';
  $('#cards').innerHTML=apps.map(([name,tag,color,desc],i)=>(i>=8)!==eng?'':'<button class="card" data-i="'+i+'"><div class="poster" style="--c:'+color+'"><svg viewBox="0 0 400 214" aria-hidden="true">'+art[i]+'</svg><span class="tag">'+tag+'</span></div><div class="body"><div class="row"><b>'+name+'</b>↗</div><p>'+desc+'</p></div></button>').join('');
- for(const el of document.querySelectorAll('.card'))el.onclick=()=>{let i=+el.dataset.i;$('#title').textContent=apps[i][0];$('iframe').srcdoc=files[Math.min(8,i)];$('dialog').showModal();$('iframe').onload=()=>{if(i>=8&&$('dialog').open)$('iframe').contentWindow.choose(i-8)}}
+ for(const el of document.querySelectorAll('.card'))el.onclick=()=>{let i=+el.dataset.i;route('#'+slugs[i]);$('#title').textContent=apps[i][0];$('iframe').srcdoc=files[Math.min(8,i)];$('dialog').showModal();$('iframe').onload=()=>{if(i>=8&&$('dialog').open)$('iframe').contentWindow.choose(i-8)}}
 }
-$('#eng').onclick=()=>render(true);$('#fun').onclick=()=>render(false);$('#close').onclick=()=>$('dialog').close();$('dialog').onclose=()=>{$('iframe').onload=null;$('iframe').removeAttribute('srcdoc')};render(false)
+$('#eng').onclick=()=>{route('#engineering');render(true)};$('#fun').onclick=()=>{route('');render(false)};$('#close').onclick=()=>$('dialog').close();$('dialog').onclose=()=>{route('');$('iframe').onload=null;$('iframe').removeAttribute('srcdoc')};
+const selected=slugs.indexOf(location.hash.slice(1));
+if(location.hash==='#school')school();else render(selected>=8||location.hash==='#engineering');
+if(selected>=0)document.querySelector('[data-i="'+selected+'"]').click();
 </script></html>
