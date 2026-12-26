@@ -1,0 +1,79 @@
+[
+  {
+    "slug": "garage-wars",
+    "name": "Garage Wars",
+    "category": "Motorsport",
+    "color": "#ff9761",
+    "description": "Tune a street car, optimize a budget build and race your rival over a quarter mile."
+  },
+  {
+    "slug": "clutch-factor",
+    "name": "ClutchFactor",
+    "category": "Basketball",
+    "color": "#ffb955",
+    "description": "Match peak NBA teams across eras and play out 10,000 games and playoff series."
+  },
+  {
+    "slug": "reflex-arcade",
+    "name": "Reflex Arcade",
+    "category": "Arcade",
+    "color": "#77ffc5",
+    "description": "Test your reactions, aim, memory and precision. Chase your local best or try today’s challenge."
+  },
+  {
+    "slug": "iron-iq",
+    "name": "IronIQ",
+    "category": "Strength",
+    "color": "#a2e6fe",
+    "description": "Track your big three, spot flat stretches and experiment with four-week strength goals."
+  },
+  {
+    "slug": "sound-match",
+    "name": "SoundMatch",
+    "category": "Music",
+    "color": "#fface2",
+    "description": "Compare listening histories and explore a rotating constellation of artists."
+  },
+  {
+    "slug": "time-machine",
+    "name": "TimeMachine",
+    "category": "Market replay",
+    "color": "#c0fc75",
+    "description": "Start with $10,000. Pick your allocation and step through real market history one year at a time."
+  },
+  {
+    "slug": "escape-plan",
+    "name": "EscapePlan",
+    "category": "Travel",
+    "color": "#75e6e7",
+    "description": "Pick a departure city and a budget. Find your best match or roll the dice on a mystery trip."
+  },
+  {
+    "slug": "digit-lab",
+    "name": "Ink Rush",
+    "category": "Machine learning",
+    "color": "#cebbff",
+    "description": "Race the clock to draw digits a neural network recognizes."
+  },
+  {
+    "slug": "policy-replay",
+    "name": "Policy Replay",
+    "category": "Decisions",
+    "color": "#c7efdc",
+    "description": "Change thresholds and see whose result flips."
+  },
+  {
+    "slug": "demand-backtest",
+    "name": "Demand Backtest",
+    "category": "Forecasting",
+    "color": "#e0dbfc",
+    "description": "Compare forecasts across rolling cutoffs."
+  },
+  {
+    "slug": "response-audit",
+    "name": "Response Audit",
+    "category": "Validation",
+    "color": "#ffdfbc",
+    "description": "Catch differences in JSON responses."
+  }
+]

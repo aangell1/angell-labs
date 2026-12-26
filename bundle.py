@@ -1,17 +1,38 @@
-from pathlib import Path
+"""Build a self-contained portfolio from the checked-in demo snapshots."""
+import argparse
 import json
-root = Path(__file__).resolve().parent
-out = root.parent
-projects=[
-('garage-wars','Garage Wars','Motorsport','#ff9761','Tune a street car, optimize a budget build and race your rival over a quarter mile.','https://www.caranddriver.com/reviews/comparison-test/a40642318/2022-toyota-gr86-vs-2022-mazda-mx-5-compared/','Power and weight · Car and Driver','The simulator integrates acceleration in 20 ms steps. It limits wheel force by grip and power, then subtracts rolling resistance and quadratic drag. Gear changes briefly cut power. Optimize searches 9,009 combinations under the current chassis budget. The two chassis use published power and weight. Everything else is a game assumption.'),
-('clutch-factor','ClutchFactor','Basketball','#ffb955','Match peak NBA teams across eras and play out 10,000 games and playoff series.','https://github.com/fivethirtyeight/data/tree/master/nba-elo','FiveThirtyEight NBA Elo · CC BY 4.0','Franchise peaks are the maximum pregame rating per franchise in 1980–2015. The model is fit without an intercept to keep neutral matchups symmetric. The playoff simulator treats each game as independent. The model cannot account for changes in rules across eras. Derived from FiveThirtyEight NBA Elo data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).'),
-('reflex-arcade','Reflex Arcade','Arcade','#77ffc5','Test your reactions, aim, memory and precision. Chase your local best or try today’s challenge.','','','The daily challenge cycles every UTC day. A seeded random number generator keeps the sequence consistent for that day. The top ten for each mode stay in local browser storage. Display latency and input devices can affect measurements.'),
-('iron-iq','IronIQ','Strength','#a2e6fe','Track your big three, spot flat stretches and experiment with four-week strength goals.','https://www.rcp.ac.uk/media/j1llw4ul/pr_faqs_v51_aug_2025.pdf','Epley formula','One-rep estimates use weight × (1 + reps / 30) for sets above one rep. Session index drives an ordinary least squares trend. A range below 3 lb over three estimates flags a possible plateau. Target increments are user inputs. Personal logs are browser-local.'),
-('sound-match','SoundMatch','Music','#fface2','Compare listening histories and explore a rotating constellation of artists.','','','A six-dimensional genre histogram represents each listener. Cosine similarity compares matched plays. Exact artist overlap includes unknown names. Suggestions prioritize unplayed artists in the most frequent matched genres. The small hand-labeled catalog is intentionally inspectable. No audio or API key is needed.'),
-('time-machine','TimeMachine','Market replay','#c0fc75','Start with $10,000. Pick your allocation and step through real market history one year at a time.','https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html','Aswath Damodaran · NYU Stern','Uses 1970–2024 nominal annual S&P 500 total returns, 10-year Treasury returns, three-month bill returns and gold returns from the linked table. Balances compound at user-selected beginning-of-year weights. No transaction costs or taxes. Historical game only.'),
-('escape-plan','EscapePlan','Travel','#75e6e7','Pick a departure city and a budget. Find your best match or roll the dice on a mystery trip.','https://www.naturalearthdata.com/','Map · Natural Earth','Ranks 18 example destinations by a dot product of preference weights and editorial scores. Haversine distance feeds an illustrative trip budget. Ties favor lower cost. Mystery selects among the best five feasible options. World coastlines are rounded from Natural Earth 1:110m land.')]
-apps=[list(x[1:5]) for x in projects]+[['Ink Rush','Machine learning','#cebbff','Race the clock to draw digits a neural network recognizes.'],['Policy Replay','Decisions','#c7efdc','Change thresholds and see whose result flips.'],['Demand Backtest','Forecasting','#e0dbfc','Compare forecasts across rolling cutoffs.'],['Response Audit','Validation','#ffdfbc','Catch differences in JSON responses.']]
-files=[(out/x[0]/'index.html').read_text() for x in projects]+[(out/'digit-lab/index.html').read_text(),(out/'Analytics Lab.html').read_text()]
-page = (root/'home.in').read_text().replace('APPLIST',json.dumps(apps)).replace('FILES',json.dumps(files).replace('<',r'\u003c'))
-(root/'index.html').write_text(page)
-(out/'Angell Labs.html').write_text(page)
+from pathlib import Path
+import shutil
+
+ROOT = Path(__file__).resolve().parent
+
+
+def build(refresh=False):
+    apps = json.loads((ROOT / 'catalog.json').read_text(encoding='utf8'))
+    slugs = [app['slug'] for app in apps]
+    if len(slugs) != 11 or len(set(slugs)) != len(slugs):
+        raise ValueError('Expected eleven unique projects')
+    snapshots = ROOT / 'demos'
+    snapshots.mkdir(exist_ok=True)
+    files = []
+    # The final three engineering views share one interactive shell.
+    for slug in slugs[:8] + ['engineering']:
+        dest = snapshots / (slug + '.html')
+        if refresh:
+            source = ROOT.parent / ('Analytics Lab.html' if slug == 'engineering'
+                                    else slug + '/index.html')
+            shutil.copyfile(source, dest)
+        files.append(dest.read_text(encoding='utf8'))
+    cards = [[a[k] for k in ('name', 'category', 'color', 'description')] for a in apps]
+    page = (ROOT / 'home.in').read_text(encoding='utf8')
+    for key, data in [('APPLIST', cards), ('SLUGS', slugs), ('FILES', files)]:
+        if page.count(key) != 1:
+            raise ValueError(f'Invalid template marker {key}')
+        page = page.replace(key, json.dumps(data).replace('<', r'\u003c'))
+    (ROOT / 'index.html').write_text(page, encoding='utf8')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--refresh', action='store_true', help='Copy updated sibling projects')
+    build(parser.parse_args().refresh)

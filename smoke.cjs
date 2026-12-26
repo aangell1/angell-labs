@@ -3,7 +3,7 @@ const {
 } = require('playwright'), assert = require('assert');
 (async () => {
     const browser = await chromium.launch({
-        channel: 'chrome',
+        channel: process.env.CI ? undefined : 'chrome',
         headless: true
     });
     try {
@@ -19,7 +19,7 @@ const {
             errors.push(e)
         });
         await p.goto(process.argv[2] || 'file://' + __dirname + '/index.html');
-        p.setDefaultTimeout(4500);
+        p.setDefaultTimeout(10000);
 
         for (let i = 0; i < 11; i++) {
             if (i === 8) await p.click('#eng');
@@ -32,6 +32,7 @@ const {
             console.log(i, await txt('h1'));
             if (i === 0) {
                 await click('#auto');
+                assert((await txt('#curve')).includes('11.12s'));
                 await click('#go');
                 await l('#result h2').waitFor({
                     timeout: 8000
@@ -40,6 +41,7 @@ const {
             if (i === 1) {
                 await l('#a').selectOption('Cavaliers');
                 await click('#run');
+                assert((await txt('#board')).includes('Exact'));
                 assert((await txt('#board')).includes('Cavaliers'))
             }
             if (i === 2) {
@@ -62,11 +64,13 @@ const {
             if (i === 5) {
                 await l('#year').selectOption('2008');
                 await click('#next');
+                assert((await l('#windows').textContent()).includes('46 overlapping'));
                 assert((await txt('#board')).includes('$6,345'))
             }
             if (i === 6) {
                 await click('#spin');
                 await click('#city1');
+                assert((await txt('#costs')).includes('Left over'));
                 assert((await txt('#list')).toLowerCase().includes('matches'))
             }
             if (i === 7) await click('#inspect');
@@ -76,6 +80,7 @@ const {
                 height: 800
             });
             assert(await l('body').evaluate(b => b.scrollWidth <= 375));
+            assert((await p.locator('#code').getAttribute('href')).startsWith('https://github.com/aangell1/'));
             await p.click('#close');
             await p.setViewportSize({
                 width: 1280,
