@@ -3,7 +3,7 @@ const {
 } = require('playwright'), assert = require('assert');
 (async () => {
     const browser = await chromium.launch({
-        channel: process.env.CI ? undefined : 'chrome',
+        channel: 'chrome',
         headless: true
     });
     try {

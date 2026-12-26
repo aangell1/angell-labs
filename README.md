@@ -86,7 +86,7 @@ node smoke.cjs
 node smoke.cjs https://aangell1.github.io/angell-labs/
 ```
 
-[Continuous integration](.github/workflows/portfolio.yml) checks for build drift and uses Playwright Chromium. The suite opens each demo, checks representative outputs, verifies 375-pixel layout widths and counts the nine archive links. Individual repositories test their algorithms separately. Browser automation does not establish accessibility compliance or validate every physical device.
+[Continuous integration](.github/workflows/portfolio.yml) checks for build drift and uses the Ubuntu 24.04 runner’s Chrome installation through Playwright. The suite opens each demo, checks representative outputs, verifies 375-pixel layout widths and counts the nine archive links. Individual repositories test their algorithms separately. Browser automation does not establish accessibility compliance or validate every physical device.
 
 ## Data and privacy
 
