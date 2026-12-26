@@ -21,6 +21,8 @@ const {
         await p.goto(process.argv[2] || 'file://' + __dirname + '/index.html');
         p.setDefaultTimeout(10000);
 
+        assert.equal(await p.locator('.featured .card').count(),4);
+        await p.click('#fun');
         for (let i = 0; i < 11; i++) {
             if (i === 8) await p.click('#eng');
             await p.click('[data-i="' + i + '"]');
@@ -36,11 +38,16 @@ const {
                 await click('#go');
                 await l('#result h2').waitFor({
                     timeout: 8000
-                })
+                });
+                await l('#scrub').fill('100');
+                assert.equal(await txt('#clock'),'2.00 s');
+                assert.equal(await l('#replay tr').count(),6);
             }
             if (i === 1) {
                 await l('#a').selectOption('Cavaliers');
                 await click('#run');
+                await click('[data-score="33"]');
+                assert((await txt('#board')).includes('100.0 point swing'));
                 assert((await txt('#board')).includes('Exact'));
                 assert((await txt('#board')).includes('Cavaliers'))
             }
@@ -73,7 +80,16 @@ const {
                 assert((await txt('#costs')).includes('Left over'));
                 assert((await txt('#list')).toLowerCase().includes('matches'))
             }
-            if (i === 7) await click('#inspect');
+            if (i === 7) {
+                await click('#inspect');
+                assert.equal(await l('#heat span').count(),64);
+                assert((await txt('#qualityText')).includes('1526'));
+                await l('#sweep').fill('0');
+                assert((await txt('#qualityText')).includes('85 mistakes'));
+                await l('#model').selectOption('Logistic regression');
+                assert((await txt('#qualityText')).includes('94 mistakes'));
+            }
+            if(i === 10) await l('#strategies').waitFor();
             if (i > 7) assert.equal(await txt('#title'), ['Policy Replay', 'Demand Backtest', 'Response Audit'][i - 8]);
             await p.setViewportSize({
                 width: 375,

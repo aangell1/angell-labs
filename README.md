@@ -6,6 +6,17 @@ Eleven experiments by Austin Angell in simulation, machine learning and data sys
 
 [![Angell Labs project picker](preview.jpg)](https://aangell1.github.io/angell-labs/)
 
+## A three-minute walkthrough
+
+| Open | Experiment | What to watch |
+| --- | --- | --- |
+| [Garage Wars](https://aangell1.github.io/angell-labs/#garage-wars) | Optimize, race, then scrub the replay. | Where does the lead change? Compare the interpolated checkpoint gaps. |
+| [ClutchFactor](https://aangell1.github.io/angell-labs/#clutch-factor) | Choose a 3–3 score. | The series probability collapses to the next game's probability. |
+| [Ink Rush](https://aangell1.github.io/angell-labs/#digit-lab) | Choose Model lab, then vary the score cutoff. | Compare the errors avoided with the number of predictions skipped. |
+| [Response Audit](https://aangell1.github.io/angell-labs/#response-audit) | Open the scaling comparison. | Compare three CLI execution plans, including a disk-backed index for unordered exports. |
+
+The Featured tab highlights these four experiments. The [full playground](https://aangell1.github.io/angell-labs/#playground) contains all eight interactive apps.
+
 ## Four projects to start with
 
 ### 1. [Response Audit](https://github.com/aangell1/response-audit) · How much data fits in memory?

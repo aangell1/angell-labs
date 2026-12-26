@@ -4,10 +4,13 @@
 @media(max-width:950px){#cards{grid-template-columns:1fr 1fr}}@media(max-width:580px){#cards{grid-template-columns:1fr}header{height:62px}h1{margin-top:24px}nav button{padding:9px 13px}.body b{font-size:22px}}
 nav{flex-wrap:wrap}.archive{padding:20px;gap:14px;align-items:stretch}.archive .row:first-child{background:var(--tint);border-radius:12px;padding:16px;font:600 14px monospace}.archive b{font-size:22px;letter-spacing:-.7px}.archive p{font-size:16px}.archive small{margin-top:auto;font-weight:600;color:#5544b9}@media(max-width:600px){nav{gap:5px}nav button{font-size:12px;padding:9px}footer{flex-wrap:wrap}}
 #code{margin-left:auto;font-size:14px;text-decoration:underline;text-underline-offset:4px}dialog[open]{display:flex;flex-direction:column}iframe{flex:1;min-height:0}@media(max-width:550px){dialog .row{gap:5px;font-size:13px}#close{padding:7px 8px;font-size:12px}#code{font-size:12px}}
+#cards.featured{grid-template-columns:repeat(2,1fr)}
+.featured .poster svg{height:190px}.featured .body small{display:block;margin-top:14px;font-weight:650;color:#5d45c8}
+@media(max-width:680px){#cards.featured{grid-template-columns:1fr}.featured .poster svg{height:160px}nav{display:grid;grid-template-columns:1fr 1fr}}
 </style>
 <main><header><b><i>AA</i>Austin Angell</b><a href="https://github.com/aangell1">GitHub ↗</a></header>
 <h1>Angell Labs<span>.</span></h1><p id="sub">Interactive experiments in simulation, machine learning and optimization.</p>
-<nav><button class="on" id="fun">Playground · 8</button><button id="eng">Engineering · 3</button><button id="school">School Projects · 9</button></nav>
+<nav><button id="featured" class="on">Featured · 4</button><button id="fun">Playground · 8</button><button id="eng">Engineering · 3</button><button id="school">School Projects · 9</button></nav>
 <div id="cards"></div><footer>© Austin Angell <span>11 demos · 9 archives</span></footer></main>
 <dialog><div class="row"><b id="title"></b><a id="code" target="_blank" rel="noopener">Source ↗</a><button id="close">← All projects</button></div><iframe title="Project workspace"></iframe></dialog>
 <script>
@@ -37,19 +40,33 @@ const archive=[
 ];
 function route(hash){if(location.protocol!=='file:')history.replaceState(null,'',location.pathname+location.search+hash)}
 function school(){
+ $('#featured').className='';$('#cards').className='';
  route('#school');$('#eng').className=$('#fun').className='';$('#school').className='on';
  $('#sub').textContent='Coursework and early projects · Explore the original repositories on GitHub.';
  $('#cards').innerHTML=archive.map(([slug,name,lang,desc],i)=>'<a target="_blank" rel="noopener" class="card archive" href="https://github.com/aangell1/'+slug+'" style="--tint:'+['#dfdcff','#c8efdc','#ffe1bb'][i%3]+'"><div class="row"><span>0'+(i+1)+'</span>'+lang+'</div><b>'+name+'</b><p>'+desc+'</p><small>View on GitHub ↗</small></a>').join('')
 }
 $('#school').onclick=school;
-function render(eng){
+const notes={
+ 0:['Optimization','9,009 builds per chassis','Optimize a build, then race. Scrub the speed chart to find where the lead changed.'],
+ 1:['Probability','16 possible live scores','Set the series to 0–3. Compare simulated comeback odds with an exact calculation.'],
+ 7:['Machine learning','1,797 held-out examples','Open Model lab. Erase one pixel at a time virtually and see which strokes changed the prediction.'],
+ 10:['Data systems','3 comparison strategies','Compare two exports, then explore the memory and disk trade-offs behind the Python CLI.']
+};
+function render(eng,featured=false){
+ $('#featured').className=featured?'on':'';
+ $('#cards').className=featured?'featured':'';
+
  $('#school').className='';
  $('#eng').className=eng?'on':'';$('#fun').className=eng?'':'on';$('#sub').textContent=eng?'Explore policy changes, demand forecasts and API differences.':'Interactive experiments in simulation, machine learning and optimization.';
- $('#cards').innerHTML=apps.map(([name,tag,color,desc],i)=>(i>=8)!==eng?'':'<button class="card" data-i="'+i+'"><div class="poster" style="--c:'+color+'"><svg viewBox="0 0 400 214" aria-hidden="true">'+art[i]+'</svg><span class="tag">'+tag+'</span></div><div class="body"><div class="row"><b>'+name+'</b>↗</div><p>'+desc+'</p></div></button>').join('');
+ if(featured){
+    $('#fun').className='';
+    $('#sub').textContent='Four engineering experiments you can run in your browser.';
+ }
+ $('#cards').innerHTML=apps.map(([name,tag,color,desc],i)=>(featured?!notes[i]:(i>=8)!==eng)?'':'<button class="card" data-i="'+i+'"><div class="poster" style="--c:'+color+'"><svg viewBox="0 0 400 214" aria-hidden="true">'+art[i]+'</svg><span class="tag">'+(featured?notes[i][0]:tag)+'</span></div><div class="body"><div class="row"><b>'+name+'</b>↗</div><p>'+(featured?notes[i][2]:desc)+'</p>'+(featured?'<small>'+notes[i][1]+'</small>':'')+'</div></button>').join('');
  for(const el of document.querySelectorAll('.card'))el.onclick=()=>{let i=+el.dataset.i;route('#'+slugs[i]);$('#code').href='https://github.com/aangell1/'+slugs[i];$('#title').textContent=apps[i][0];$('iframe').srcdoc=files[Math.min(8,i)];$('dialog').showModal();$('iframe').onload=()=>{if(i>=8&&$('dialog').open)$('iframe').contentWindow.choose(i-8)}}
 }
-$('#eng').onclick=()=>{route('#engineering');render(true)};$('#fun').onclick=()=>{route('');render(false)};$('#close').onclick=()=>$('dialog').close();$('dialog').onclose=()=>{route($('#eng').className==='on'?'#engineering':'');$('iframe').onload=null;$('iframe').removeAttribute('srcdoc')};
+$('#featured').onclick=()=>{route('');render(false,true)};$('#eng').onclick=()=>{route('#engineering');render(true)};$('#fun').onclick=()=>{route('#playground');render(false)};$('#close').onclick=()=>$('dialog').close();$('dialog').onclose=()=>{route($('#eng').className==='on'?'#engineering':$('#featured').className==='on'?'':'#playground');$('iframe').onload=null;$('iframe').removeAttribute('srcdoc')};
 const selected=slugs.indexOf(location.hash.slice(1));
-if(location.hash==='#school')school();else render(selected>=8||location.hash==='#engineering');
+if(location.hash==='#school')school();else render(selected>=8||location.hash==='#engineering',!location.hash);
 if(selected>=0)document.querySelector('[data-i="'+selected+'"]').click();
 </script></html>
