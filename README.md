@@ -2,6 +2,20 @@
 
 [Live portfolio](https://aangell1.github.io/angell-labs/) · [Engineering](https://aangell1.github.io/angell-labs/#engineering) · [School projects](https://aangell1.github.io/angell-labs/#school) · [Browser checks](https://github.com/aangell1/angell-labs/actions/workflows/portfolio.yml)
 
+## How to run the projects
+
+**[Launch all projects in your browser](https://aangell1.github.io/angell-labs/)** or **[open ClutchFactor directly](https://aangell1.github.io/angell-labs/#clutch-factor)**. No account, installation or API key is required. Choose **Playground** for the eight apps or **Engineering** for the three data tools. **School Projects** links to the original coursework repositories.
+
+**[See all 11 launch links and individual run instructions](demos/README.md)**
+
+### Run offline without a terminal
+
+1. [Download the portfolio ZIP](https://github.com/aangell1/angell-labs/archive/refs/heads/main.zip) and extract it.
+2. Open the extracted `angell-labs-main` folder.
+3. Double-click `index.html` to launch the portfolio in your browser. To run just one app, open its HTML file in `demos/`.
+
+GitHub displays HTML as source code when you click a file in the repository. Use the launch links above to play online. Python and Node.js are only needed for development or tests.
+
 Eleven experiments by Austin Angell in simulation, machine learning and data systems. Open any demo to change an input, inspect a result and follow **Source** to its implementation. The entire portfolio runs from one HTML file.
 
 [![Angell Labs project picker](preview.jpg)](https://aangell1.github.io/angell-labs/)
